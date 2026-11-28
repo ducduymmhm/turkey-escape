@@ -35,8 +35,9 @@ function handIn(): number {
   copyTree('game');
   copyTree('screenshots');
   const shots = readdirSync(join(outDir, 'screenshots')).filter((n) => !n.startsWith('.'));
-  if (shots.length < 3) {
-    console.error(`main.ts: screenshots/ holds ${shots.length} images; the gate wants 3 or 4.`);
+  // The gate takes 3 or 4 images; say so here, where a local run can read it, before the grader does.
+  if (shots.length < 3 || shots.length > 4) {
+    console.error(`main.ts: screenshots/ holds ${shots.length} images (${shots.join(', ')}); the gate wants 3 or 4.`);
   }
   try {
     writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, limits));

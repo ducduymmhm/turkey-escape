@@ -55,7 +55,8 @@ export const FARMER = {
 };
 
 export const OVEN = { closed: 1.8, glow: 0.8, blast: 1.15 };
-export const SPOT = { lostBonus: 150, closeCall: 25, corn: 10, pie: 75 };
+/** Score for each feat: corn is a trail to follow, not the point; outwitting the farmer is. */
+export const SPOT = { lostBonus: 150, closeCall: 25, corn: 5, pie: 75 };
 
 /**
  * The run, start to finish: each stage's length in metres, its speed, its hazard mix and how
